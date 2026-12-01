@@ -1,0 +1,193 @@
+﻿run_id,timestamp,test_id,test_name,category,mode,priority,status,duration_sec,expected_result,actual_result,error_message,screenshot_path
+20261201T071947Z-7a5b0e,2026-12-01T07:19:51.159328+00:00,C01,Горизонталь сверху,Игровые исходы,classic,high,passed,2.1392,X,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:19:54.858698+00:00,C02,Горизонталь в центре,Игровые исходы,classic,high,passed,2.7431,X,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:19:58.176222+00:00,C03,Горизонталь снизу,Игровые исходы,classic,high,passed,2.2731,X,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:01.600301+00:00,C04,Вертикаль слева,Игровые исходы,classic,high,passed,2.2999,X,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:04.968351+00:00,C05,Вертикаль в центре,Игровые исходы,classic,high,passed,2.2168,X,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:08.332513+00:00,C06,Вертикаль справа,Игровые исходы,classic,high,passed,2.4403,X,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:11.836087+00:00,C07,Главная диагональ,Игровые исходы,classic,high,passed,2.5177,X,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:15.026676+00:00,C08,Обратная диагональ,Игровые исходы,classic,high,passed,2.3155,X,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:18.686475+00:00,C09,Победа второго игрока,Игровые исходы,classic,high,passed,2.3964,O,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:22.069598+00:00,C10,Ничья,Игровые исходы,classic,high,passed,2.4596,draw,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:23.241342+00:00,test_home_and_modes,test_home_and_modes,Интерфейс,general,medium,passed,0.2364,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:25.158762+00:00,test_start_each_mode[classic],test_start_each_mode,Интерфейс,general,medium,passed,0.9091,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:26.913373+00:00,test_start_each_mode[strategic],test_start_each_mode,Интерфейс,general,medium,passed,0.7453,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:28.743430+00:00,test_start_each_mode[infinite],test_start_each_mode,Интерфейс,general,medium,passed,0.6911,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:30.599664+00:00,test_start_each_mode[disappearing],test_start_each_mode,Интерфейс,general,medium,passed,0.7898,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:32.989582+00:00,test_first_and_second_turn,test_first_and_second_turn,Интерфейс,general,medium,passed,1.4981,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:35.568804+00:00,test_occupied_cell_disabled,test_occupied_cell_disabled,Интерфейс,general,medium,passed,1.63,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:20:38.249358+00:00,test_restart_clears_board,test_restart_clears_board,Интерфейс,general,medium,passed,1.748,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:21:11.145218+00:00,test_disappearing_oldest_removed,test_disappearing_oldest_removed,Интерфейс,general,medium,failed,31.0724,Проверка проходит,Проверка не пройдена,"tests\test_game.py:64: in test_disappearing_oldest_removed
+    start(page,'disappearing'); play(page,[0,1,2,4,3,5,7])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_game.py:20: in play
+    for i in moves: cell(page,i).click()
+                    ^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+..\.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+..\.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator(""[data-cell=\""0\""]"")
+E       - locator resolved to <button disabled type=""button"" data-cell=""0"" data-player="""" class=""game-cell"" aria-label=""Клетка 1""></button>
+E     - attempting click action
+E       - waiting for element to be visible, enabled and stable
+E       - element is not stable
+E     - retrying click action
+E       - waiting for element to be visible, enabled and stable
+E     - element was detached from the DOM, retrying
+E       - locator resolved to <button type=""button"" data-cell=""0"" data-player="""" class=""game-cell"" aria-label=""Клетка 1""></button>
+E     - attempting click action
+E       - waiting for element to be visible, enabled and stable
+E       - element is not stable
+E     - retrying click action
+E       - waiting for element to be visible, enabled and stable
+E       - element is inert
+E     - retrying click action
+E       - waiting 20ms
+E       2 × waiting for element to be visible, enabled and stable
+E         - element is inert
+E       - retrying click action
+E         - waiting 100ms
+E       46 × waiting for element to be visible, enabled and stable
+E          - element is inert
+E        - retrying click action
+E          - waiting 500ms",screenshots/20261201T071947Z-7a5b0e/test_disappearing_oldest_removed.png
+20261201T071947Z-7a5b0e,2026-12-01T07:21:43.404014+00:00,test_strategic_destination,test_strategic_destination,Интерфейс,general,medium,failed,30.8928,Проверка проходит,Проверка не пройдена,"tests\test_game.py:71: in test_strategic_destination
+    page.locator('[data-mini=""0""][data-mini-cell=""4""]').click()
+..\.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+..\.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+..\.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator(""[data-mini=\""0\""][data-mini-cell=\""4\""]"")
+E       - locator resolved to <button disabled type=""button"" data-mini=""0"" data-player="""" class=""mini-cell"" data-mini-cell=""4"" aria-label=""Малое поле 1, клетка 5""></button>
+E     - attempting click action
+E       - waiting for element to be visible, enabled and stable
+E       - element is not enabled
+E     - retrying click action
+E       - waiting for element to be visible, enabled and stable
+E       - element is not stable
+E     - retrying click action
+E       - waiting 20ms
+E       - waiting for element to be visible, enabled and stable
+E     - element was detached from the DOM, retrying
+E       - locator resolved to <button type=""button"" data-mini=""0"" data-player="""" class=""mini-cell"" data-mini-cell=""4"" aria-label=""Малое поле 1, клетка 5""></button>
+E     - attempting click action
+E       2 × waiting for element to be visible, enabled and stable
+E         - element is inert
+E       - retrying click action
+E       - waiting 20ms
+E       2 × waiting for element to be visible, enabled and stable
+E         - element is inert
+E       - retrying click action
+E         - waiting 100ms
+E       47 × waiting for element to be visible, enabled and stable
+E          - element is inert
+E        - retrying click action
+E          - waiting 500ms",screenshots/20261201T071947Z-7a5b0e/test_strategic_destination.png
+20261201T071947Z-7a5b0e,2026-12-01T07:21:45.745815+00:00,test_infinite_keyboard_move,test_infinite_keyboard_move,Интерфейс,general,medium,failed,0.8439,Проверка проходит,Проверка не пройдена,"tests\test_game.py:78: in test_infinite_keyboard_move
+    assert page.evaluate('game.moves.get(""0,0"")') == 'X'
+E   assert None == 'X'
+E    +  where None = evaluate('game.moves.get(""0,0"")')
+E    +    where evaluate = <Page url='http://127.0.0.1:65208/'>.evaluate",screenshots/20261201T071947Z-7a5b0e/test_infinite_keyboard_move.png
+20261201T071947Z-7a5b0e,2026-12-01T07:21:48.303264+00:00,test_infinite_five_win,test_infinite_five_win,Интерфейс,general,medium,failed,0.8139,Проверка проходит,Проверка не пройдена,"tests\test_game.py:86: in test_infinite_five_win
+    assert page.evaluate('game.result') == 'X'
+E   AssertionError: assert None == 'X'
+E    +  where None = evaluate('game.result')
+E    +    where evaluate = <Page url='http://127.0.0.1:65208/'>.evaluate",screenshots/20261201T071947Z-7a5b0e/test_infinite_five_win.png
+20261201T071947Z-7a5b0e,2026-12-01T07:21:50.404267+00:00,test_settings_persist_after_reload,test_settings_persist_after_reload,Интерфейс,general,medium,passed,1.0583,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:21:51.811659+00:00,test_themes_initially_locked,test_themes_initially_locked,Интерфейс,general,medium,passed,0.2786,Проверка проходит,Проверка пройдена,,
+20261201T071947Z-7a5b0e,2026-12-01T07:21:53.619197+00:00,test_pet_stroke,test_pet_stroke,Интерфейс,general,medium,failed,0.2656,Проверка проходит,Проверка не пройдена,"tests\test_game.py:105: in test_pet_stroke
+    before=page.evaluate('save.pet.friendshipPoints')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\sync_api\_generated.py:16876: in evaluate
+    self._sync(
+..\.venv\Lib\site-packages\playwright\_impl\page.py:894: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\_impl\frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:398: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.Error: Page.evaluate: TypeError: Cannot read properties of undefined (reading 'friendshipPoints')
+E       at eval (eval at evaluate (:370:30), <anonymous>:1:10)
+E       at eval (<anonymous>)
+E       at UtilityScript.evaluate (<anonymous>:370:30)
+E       at UtilityScript.<anonymous> (<anonymous>:1:44)",screenshots/20261201T071947Z-7a5b0e/test_pet_stroke.png
+20261201T071947Z-7a5b0e,2026-12-01T07:22:25.982707+00:00,test_strategic_save_reload,test_strategic_save_reload,Интерфейс,general,medium,failed,30.824,Проверка проходит,Проверка не пройдена,"tests\test_game.py:110: in test_strategic_save_reload
+    start(page,'strategic'); page.locator('[data-mini=""0""][data-mini-cell=""4""]').click()
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\sync_api\_generated.py:11045: in click
+    self._sync(
+..\.venv\Lib\site-packages\playwright\_impl\locator.py:222: in click
+    return await self._frame.click(
+..\.venv\Lib\site-packages\playwright\_impl\frame.py:587: in click
+    return await self._channel.click(
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:387: in finish
+    raise e from None
+..\.venv\Lib\site-packages\playwright\_impl\channel_owner.py:352: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+E   playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+E   Call log:
+E     - waiting for locator(""[data-mini=\""0\""][data-mini-cell=\""4\""]"")
+E       - locator resolved to <button disabled type=""button"" data-mini=""0"" data-player="""" class=""mini-cell"" data-mini-cell=""4"" aria-label=""Малое поле 1, клетка 5""></button>
+E     - attempting click action
+E       - waiting for element to be visible, enabled and stable
+E       - element is not stable
+E     - retrying click action
+E       - waiting for element to be visible, enabled and stable
+E     - element was detached from the DOM, retrying
+E       - locator resolved to <button type=""button"" data-mini=""0"" data-player="""" class=""mini-cell"" data-mini-cell=""4"" aria-label=""Малое поле 1, клетка 5""></button>
+E     - attempting click action
+E       - waiting for element to be visible, enabled and stable
+E       - element is not stable
+E     - retrying click action
+E       - waiting for element to be visible, enabled and stable
+E       - element is inert
+E     - retrying click action
+E       - waiting 20ms
+E       2 × waiting for element to be visible, enabled and stable
+E         - element is inert
+E       - retrying click action
+E         - waiting 100ms
+E       46 × waiting for element to be visible, enabled and stable
+E          - element is inert
+E        - retrying click action
+E          - waiting 500ms",screenshots/20261201T071947Z-7a5b0e/test_strategic_save_reload.png
+20261201T071947Z-7a5b0e,2026-12-01T07:22:28.501909+00:00,test_finished_match_updates_stats,test_finished_match_updates_stats,Интерфейс,general,medium,passed,1.4575,Проверка проходит,Проверка пройдена,,

@@ -1,0 +1,17 @@
+[
+  {
+    "run_id": "20261201T071908Z-b50fab",
+    "timestamp": "2026-12-01T07:19:39.868579+00:00",
+    "test_id": "C01",
+    "test_name": "Горизонталь сверху",
+    "category": "Игровые исходы",
+    "mode": "classic",
+    "priority": "high",
+    "status": "failed",
+    "duration_sec": 30.0165,
+    "expected_result": "X",
+    "actual_result": "Проверка не пройдена",
+    "error_message": "tests\\test_game.py:24: in test_csv_outcomes\n    start(page)\ntests\\test_game.py:10: in start\n    page.locator('#playBtn').click()\n..\\.venv\\Lib\\site-packages\\playwright\\sync_api\\_generated.py:11045: in click\n    self._sync(\n..\\.venv\\Lib\\site-packages\\playwright\\_impl\\locator.py:222: in click\n    return await self._frame.click(\n..\\.venv\\Lib\\site-packages\\playwright\\_impl\\frame.py:587: in click\n    return await self._channel.click(\n..\\.venv\\Lib\\site-packages\\playwright\\_impl\\channel_owner.py:387: in finish\n    raise e from None\n..\\.venv\\Lib\\site-packages\\playwright\\_impl\\channel_owner.py:352: in finish\n    result = await zone.run_async(lambda: awaitable)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\.venv\\Lib\\site-packages\\playwright\\_impl\\utils\\zones.py:58: in run_async\n    return await func()\n           ^^^^^^^^^^^^\nE   playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.\nE   Call log:\nE     - waiting for locator(\"#playBtn\")\nE       - locator resolved to <button id=\"playBtn\" type=\"button\" class=\"primary-btn play-btn\">…</button>\nE     - attempting click action\nE       2 × waiting for element to be visible, enabled and stable\nE         - element is not stable\nE       - retrying click action\nE       - waiting 20ms\nE       - waiting for element to be visible, enabled and stable\nE       - element is not stable\nE     2 × retrying click action\nE         - waiting 100ms\nE         - waiting for element to be visible, enabled and stable\nE         - element is inert\nE     43 × retrying click action\nE          - waiting 500ms\nE          - waiting for element to be visible, enabled and stable\nE          - element is inert\nE     - retrying click action\nE       - waiting 500ms",
+    "screenshot_path": "screenshots/20261201T071908Z-b50fab/test_csv_outcomes_C01_.png"
+  }
+]
