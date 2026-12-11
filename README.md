@@ -1,6 +1,18 @@
 # Крестики Нолики Хаос
 
-![Главное меню запущенной игры](python_qa_project/screenshots/home.png)
+![Главное меню запущенной игры](docs/screenshots/01-main-menu.webp)
+
+<details>
+<summary>Другие игровые экраны</summary>
+
+![Стратегический режим: девять связанных полей](docs/screenshots/02-strategic-field.webp)
+
+![Исчезающий режим](docs/screenshots/03-disappearing-mode.webp)
+
+![Бесконечное поле](docs/screenshots/04-infinite-field.webp)
+
+</details>
+
 
 ## Краткое описание
 
