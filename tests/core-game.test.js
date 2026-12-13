@@ -31,24 +31,24 @@ function reset(){ storage.clear(); run('save=defaultSave();game=null;selectedMod
 const tests=[];
 function test(name,fn){tests.push([name,fn]);}
 
-test("classic game starts with an empty 3x3 board",()=>{reset();const g=run('createGame("classic","friend","medium")');assert.equal(g.board.length,9);assert.ok(g.board.every(v=>v===""));assert.equal(g.turn,"X");});
-test("all eight classic winning lines are recognized",()=>{reset();const lines=run('WIN3.map(line=>line.slice())');for(const line of lines){const board=Array(9).fill("");line.forEach(i=>board[i]="X");context.boardForTest=board;const result=run('check3(boardForTest)');assert.equal(result.winner,"X");assert.deepEqual([...result.line],[...line]);}});
-test("non-winning classic board returns null",()=>{reset();context.boardForTest=["X","O","X","O","X","O","O","X",""];assert.equal(run('check3(boardForTest)'),null);});
-test("hard bot takes an immediate winning move",()=>{reset();run('game=createGame("classic","bot","hard");game.board=["O","O","","X","X","","","",""]');assert.equal(run('chooseClassicBot()'),2);});
-test("medium bot blocks an immediate player win",()=>{reset();run('game=createGame("classic","bot","medium");game.board=["X","X","","O","","","","",""]');assert.equal(run('chooseClassicBot()'),2);});
-test("disappearing game initializes independent queues",()=>{reset();const g=run('createGame("disappearing","friend","medium")');assert.deepEqual([...g.queues.X],[]);assert.deepEqual([...g.queues.O],[]);assert.notEqual(g.queues.X,g.queues.O);});
-test("strategic valid moves obey the active mini-board",()=>{reset();run('game=createGame("strategic","friend","medium");game.activeMini=4');const moves=run('strategicValidMoves()');assert.equal(moves.length,9);assert.ok(moves.every(([mini])=>mini===4));});
-test("valid strategic save passes validation and malformed save fails",()=>{reset();run('game=createGame("strategic","friend","medium");var strategicSave=serializeCurrentGame()');assert.equal(run('validateUnfinished(strategicSave,"strategic")'),true);run('strategicSave.boards[0]=["X"]');assert.equal(run('validateUnfinished(strategicSave,"strategic")'),false);});
-test("infinite mode detects horizontal, vertical and diagonal lines of five",()=>{reset();for(const entries of [
+test("начинает классическую партию с пустым полем 3×3",()=>{reset();const g=run('createGame("classic","friend","medium")');assert.equal(g.board.length,9);assert.ok(g.board.every(v=>v===""));assert.equal(g.turn,"X");});
+test("распознаёт все восемь выигрышных линий в классическом режиме",()=>{reset();const lines=run('WIN3.map(line=>line.slice())');for(const line of lines){const board=Array(9).fill("");line.forEach(i=>board[i]="X");context.boardForTest=board;const result=run('check3(boardForTest)');assert.equal(result.winner,"X");assert.deepEqual([...result.line],[...line]);}});
+test("не определяет победителя на поле без выигрышной линии",()=>{reset();context.boardForTest=["X","O","X","O","X","O","O","X",""];assert.equal(run('check3(boardForTest)'),null);});
+test("сложный бот делает ход, который сразу выигрывает партию",()=>{reset();run('game=createGame("classic","bot","hard");game.board=["O","O","","X","X","","","",""]');assert.equal(run('chooseClassicBot()'),2);});
+test("средний бот блокирует победу игрока следующим ходом",()=>{reset();run('game=createGame("classic","bot","medium");game.board=["X","X","","O","","","","",""]');assert.equal(run('chooseClassicBot()'),2);});
+test("хранит порядок ходов игроков раздельно в исчезающем режиме",()=>{reset();const g=run('createGame("disappearing","friend","medium")');assert.deepEqual([...g.queues.X],[]);assert.deepEqual([...g.queues.O],[]);assert.notEqual(g.queues.X,g.queues.O);});
+test("разрешает ход только на активном мини-поле",()=>{reset();run('game=createGame("strategic","friend","medium");game.activeMini=4');const moves=run('strategicValidMoves()');assert.equal(moves.length,9);assert.ok(moves.every(([mini])=>mini===4));});
+test("принимает корректное и отклоняет повреждённое сохранение стратегического режима",()=>{reset();run('game=createGame("strategic","friend","medium");var strategicSave=serializeCurrentGame()');assert.equal(run('validateUnfinished(strategicSave,"strategic")'),true);run('strategicSave.boards[0]=["X"]');assert.equal(run('validateUnfinished(strategicSave,"strategic")'),false);});
+test("распознаёт пять знаков в ряд по трём направлениям",()=>{reset();for(const entries of [
   [[0,0],[1,0],[2,0],[3,0],[4,0]],
   [[0,0],[0,1],[0,2],[0,3],[0,4]],
   [[0,0],[1,1],[2,2],[3,3],[4,4]],
   [[0,0],[1,-1],[2,-2],[3,-3],[4,-4]]
 ]){context.entriesForTest=entries;const length=run('var m=new Map(entriesForTest.map(p=>[`${p[0]},${p[1]}`,"X"]));infiniteWinAt(entriesForTest[2][0],entriesForTest[2][1],"X",m)?.length||0');assert.equal(length,5);}});
-test("infinite candidates start at origin and never include occupied cells",()=>{reset();run('game=createGame("infinite","friend","medium")');assert.deepEqual([...run('infiniteCandidates()[0]')],[0,0]);run('game.moves.set("0,0","X")');const candidates=run('infiniteCandidates()');assert.ok(candidates.length>0);assert.ok(!candidates.some(([x,y])=>x===0&&y===0));});
-test("infinite bot chooses its immediate winning move",()=>{reset();run('game=createGame("infinite","bot","hard");for(let x=0;x<4;x++)game.moves.set(`${x},0`,"O")');const move=run('chooseInfiniteBot()');assert.ok((move[0]===-1||move[0]===4)&&move[1]===0);});
-test("infinite save is rejected after the 1200-move cap",()=>{reset();run('game=createGame("infinite","friend","medium");for(let i=0;i<1201;i++)game.moves.set(`${i},0`,i%2?"O":"X")');assert.equal(run('serializeCurrentGame()'),null);});
-test("strategic restore creates independent board arrays",()=>{reset();run('game=createGame("strategic","friend","medium");game.boards[0][0]="X";var savedStrategic=serializeCurrentGame();var restoredStrategic=restoreGame(savedStrategic);restoredStrategic.boards[0][0]="O"');assert.equal(run('savedStrategic.boards[0][0]'),"X");});
+test("начинает бесконечное поле с центра и не предлагает занятые клетки",()=>{reset();run('game=createGame("infinite","friend","medium")');assert.deepEqual([...run('infiniteCandidates()[0]')],[0,0]);run('game.moves.set("0,0","X")');const candidates=run('infiniteCandidates()');assert.ok(candidates.length>0);assert.ok(!candidates.some(([x,y])=>x===0&&y===0));});
+test("бот выбирает выигрышный ход на бесконечном поле",()=>{reset();run('game=createGame("infinite","bot","hard");for(let x=0;x<4;x++)game.moves.set(`${x},0`,"O")');const move=run('chooseInfiniteBot()');assert.ok((move[0]===-1||move[0]===4)&&move[1]===0);});
+test("отклоняет сохранение с числом ходов больше 1200",()=>{reset();run('game=createGame("infinite","friend","medium");for(let i=0;i<1201;i++)game.moves.set(`${i},0`,i%2?"O":"X")');assert.equal(run('serializeCurrentGame()'),null);});
+test("восстанавливает мини-поля независимо друг от друга",()=>{reset();run('game=createGame("strategic","friend","medium");game.boards[0][0]="X";var savedStrategic=serializeCurrentGame();var restoredStrategic=restoreGame(savedStrategic);restoredStrategic.boards[0][0]="O"');assert.equal(run('savedStrategic.boards[0][0]'),"X");});
 
 let passed=0;
 for(const [name,fn] of tests){try{fn();passed++;console.log(`PASS ${name}`);}catch(error){console.error(`FAIL ${name}`);throw error;}}
