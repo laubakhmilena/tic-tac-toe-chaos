@@ -45,8 +45,51 @@ test("match rewards map to 3, 2, 1 and friend 1",()=>{assert.equal(run('petMatch
 test("loss never reduces friendship and sets supportive mood",()=>{reset();run(`save.petDailyQuestDate="${today}";save.lastPetDailyGiftDate="${today}";save.petRewardedAdsDate="${today}";save.petDailyQuest="matches";game={mode:"classic",opponent:"bot"};awardPetMatch("O")`);assert.equal(run("save.petFriendshipPoints"),1);assert.equal(run("save.petMood"),"supportive");});
 test("friend match grants exactly one paw",()=>{reset();run(`save.petDailyQuestDate="${today}";save.lastPetDailyGiftDate="${today}";save.petDailyQuest="matches";game={mode:"classic",opponent:"friend"};awardPetMatch("X")`);assert.equal(run("save.petFriendshipPoints"),1);});
 test("ten paws increase level and create a chest",()=>{reset();run("save.petFriendshipPoints=9;addPetPoints(1)");assert.equal(run("save.petFriendshipLevel"),2);assert.equal(run("save.petFriendshipPoints"),0);assert.equal(run("save.unopenedPetChest"),true);});
-test("chests unlock sequential accessories without duplicates",()=>{reset();run("save.petFriendshipPoints=9;addPetPoints(1);openPetChest();save.petFriendshipPoints=9;addPetPoints(1);openPetChest()");const ids=[...run("save.unlockedPetAccessories")];assert.deepEqual(ids,["bow","bowl"]);assert.equal(new Set(ids).size,ids.length);});
-test("completed accessory sequence yields treat and two paws",()=>{reset();const before=run("save.petFoodInventory.cookie");run("save.unlockedPetAccessories=PET_ACCESSORIES.map(a=>a.id);save.unopenedPetChest=true;openPetChest()");assert.equal(run("save.petFoodInventory.cookie")-before,1);assert.equal(run("save.petFriendshipPoints"),2);});
+// Фиксируем бросок редкости и выбираем первый вариант, чтобы тест не зависел от случайности.
+function openChestWithRoll(roll) {
+  const random = run("Math.random");
+  let first = true;
+  context.__testRandom = () => {
+    if (!first) return 0;
+    first = false;
+    return roll;
+  };
+  run("Math.random = __testRandom");
+  try { run("openPetChest()"); }
+  finally {
+    context.__originalRandom = random;
+    run("Math.random = __originalRandom");
+    delete context.__testRandom;
+    delete context.__originalRandom;
+  }
+}
+
+test("редкие сундуки открывают разные настроения", () => {
+  reset();
+  const before = [...run("save.unlockedPetMoods")];
+  const expected = [...run("PET_MOODS.filter(mood => mood.art && !save.unlockedPetMoods.includes(mood.id)).map(mood => mood.id)")].slice(0, 2);
+  assert.equal(expected.length, 2);
+  for (let i = 0; i < 2; i++) {
+    run("save.petFriendshipPoints = 9; addPetPoints(1)");
+    openChestWithRoll(0.99);
+    assert.equal(run("save.unopenedPetChest"), false);
+  }
+  assert.deepEqual([...run("save.unlockedPetMoods")], [...before, ...expected]);
+  assert.equal(run("save.petChestRewardCount"), 2);
+});
+
+test("когда все настроения открыты, сундук даёт печенье один раз", () => {
+  reset();
+  run("save.unlockedPetMoods = PET_MOODS.filter(mood => mood.art).map(mood => mood.id); save.unopenedPetChest = true");
+  const before = run("save.petFoodInventory.cookie");
+  openChestWithRoll(0.99);
+  openChestWithRoll(0.99);
+  assert.equal(run("save.petFoodInventory.cookie") - before, 1);
+  assert.equal(run("save.petFriendshipPoints"), 0);
+  assert.equal(run("save.petChestRewardCount"), 1);
+  assert.equal(run("save.unopenedPetChest"), false);
+});
+
 test("feeding consumes food and adds its paws",()=>{reset();run("save.petFoodInventory.cake=1;selectedPetFood='cake';feedPet()");assert.equal(run("save.petFoodInventory.cake"),0);assert.equal(run("save.petFriendshipPoints"),3);});
 test("only first petting in a session grants a paw",()=>{reset();run("petPet();petPet()");assert.equal(run("save.petFriendshipPoints"),1);assert.equal(run("save.petFirstPettingSessionClaimed"),true);});
 test("daily gift is granted once per date",()=>{reset();run("save.lastPetDailyGiftDate='';ensurePetDay(false)");const once={points:run("save.petFriendshipPoints"),food:run("Object.values(save.petFoodInventory).reduce((a,b)=>a+b,0)")};run("ensurePetDay(false)");assert.equal(run("save.petFriendshipPoints"),once.points);assert.equal(run("Object.values(save.petFoodInventory).reduce((a,b)=>a+b,0)"),once.food);assert.equal(once.points,2);assert.equal(once.food,1);});
