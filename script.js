@@ -1110,7 +1110,7 @@ function applyYandexLanguage(){
   yandexLocale=SUPPORTED_LOCALES.has(requested)?requested:"ru";
   document.documentElement.lang=yandexLocale;
 }
-async function initYandex(){const isPlatform=/yandex|yagame|games/i.test(location.hostname);if(!isPlatform&&!window.YaGames)return;try{if(!window.YaGames)await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="/sdk.js";s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});sdk=await window.YaGames.init();applyYandexLanguage();}catch(_){sdk=null;}}
+async function initYandex(){if(location.hostname.endsWith(".github.io") || location.hostname==="preview.invalid")return;const isPlatform=/yandex|yagame|games/i.test(location.hostname);if(!isPlatform&&!window.YaGames)return;try{if(!window.YaGames)await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="/sdk.js";s.onload=resolve;s.onerror=reject;document.head.appendChild(s);});sdk=await window.YaGames.init();applyYandexLanguage();}catch(_){sdk=null;}}
 function maybeShowAd(){if(typeof sdk?.adv?.showFullscreenAdv!=="function"||completedSinceAd<3||adPaused)return;completedSinceAd=0;adPaused=true;stopGameplay();clearTimeout(botTimer);try{sdk.adv.showFullscreenAdv({callbacks:{onClose:()=>{adPaused=false;if(currentScreen==="game")startGameplay();},onError:()=>{adPaused=false;if(currentScreen==="game")startGameplay();}}});}catch(_){adPaused=false;if(currentScreen==="game")startGameplay();}}
 
 function centerInfiniteOn(coord=game.lastMove){if(!game||game.mode!=="infinite")return;const rect=canvas.getBoundingClientRect(),cell=52*game.zoom;const p=coord||[0,0];game.offsetX=rect.width/2-(p[0]+.5)*cell;game.offsetY=rect.height/2-(p[1]+.5)*cell;drawInfinite();}
